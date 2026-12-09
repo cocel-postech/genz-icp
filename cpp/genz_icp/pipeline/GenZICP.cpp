@@ -59,13 +59,12 @@ GenZICP::Vector3dVectorTuple GenZICP::RegisterFrame(const std::vector<Eigen::Vec
     const auto &cropped_frame = Preprocess(frame, config_.max_range, config_.min_range);
 
     // Adapt voxel size based on LOCUS 2.0's adaptive voxel grid filter
-    static double voxel_size = config_.voxel_size; // Initial voxel size
-    const auto source_tmp = genz_icp::VoxelDownsample(cropped_frame, voxel_size);
-    double adaptive_voxel_size = genz_icp::Clamp(voxel_size * static_cast<double>(source_tmp.size()) / static_cast<double>(config_.desired_num_voxelized_points), 0.02, 2.0);
+    const auto source_tmp = genz_icp::VoxelDownsample(cropped_frame, voxel_size_);
+    double adaptive_voxel_size = genz_icp::Clamp(voxel_size_ * static_cast<double>(source_tmp.size()) / static_cast<double>(config_.desired_num_voxelized_points), 0.02, 2.0);
 
     // Re-voxelize using the adaptive voxel size
     const auto &[source, frame_downsample] = Voxelize(cropped_frame, adaptive_voxel_size);
-    voxel_size = adaptive_voxel_size; // Save for the next frame
+    voxel_size_ = adaptive_voxel_size; // Save for the next frame
 
     // Get motion prediction and adaptive_threshold
     const double sigma = GetAdaptiveThreshold();
