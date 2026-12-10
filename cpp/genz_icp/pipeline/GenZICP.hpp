@@ -67,7 +67,8 @@ public:
         : config_(config),
           registration_(config.max_num_iterations, config.convergence_criterion),
           local_map_(config.voxel_size, config.max_range, config.map_cleanup_radius, config.planarity_threshold, config.max_points_per_voxel),
-          adaptive_threshold_(config.initial_threshold, config.min_motion_th, config.max_range) {}
+          adaptive_threshold_(config.initial_threshold, config.min_motion_th, config.max_range),
+          voxel_size_(config.voxel_size) {}
 
     GenZICP() : GenZICP(GenZConfig{}) {}
 
@@ -93,6 +94,7 @@ private:
     Registration registration_;
     VoxelHashMap local_map_;
     AdaptiveThreshold adaptive_threshold_;
+    double voxel_size_;
 };
 
 }  // namespace genz_icp::pipeline
